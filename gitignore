@@ -1,0 +1,73 @@
+# .NET / MAUI build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+publish/
+*.binlog
+TestResults/
+*.trx
+*.coverage
+coverage*.xml
+
+# JetBrains Rider
+# Ignores the whole folder; shared run configs can live in .run/
+.idea/
+*.sln.iml
+*.DotSettings.user
+
+# Visual Studio / VS Code (in case a teammate uses them)
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+
+# NuGet
+*.nupkg
+*.snupkg
+# Legacy packages folder next to the solution
+/packages/
+
+# Android
+*.apk
+*.aab
+*.apks
+*.keystore
+*.jks
+
+# iOS / Mac Catalyst
+*.ipa
+*.app
+*.dSYM/
+*.dSYM.zip
+*.mobileprovision
+*.p12
+*.cer
+xcuserdata/
+
+# Windows packaging
+AppPackages/
+BundleArtifacts/
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.pfx
+
+# Secrets (Discord client secret, tokens, etc.)
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+secrets.json
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temp files
+*.log
+*.tmp
+*~
+*.swp
