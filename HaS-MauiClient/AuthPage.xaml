@@ -5,7 +5,7 @@
   2. In MauiProgram.cs, inside ConfigureFonts, add:
        fonts.AddFont("Barlow-Bold.ttf", "BarlowBold");
 
-  Change x:Class to match your project's namespace.
+  x:Class is set to the HaS_MauiClient namespace.
 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -102,7 +102,7 @@
                             <Label Text="Start new game to select roles and continue"
                                    FontSize="14" TextColor="#777777"
                                    HorizontalTextAlignment="Center" />
-                            <Button x:Name="AuthStartNew" Text="Start new Game" />
+                            <Button x:Name="AuthStartNew" Text="Start new Game" Clicked="OnStartClicked" />
                         </VerticalStackLayout>
                     </Border>
 

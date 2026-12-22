@@ -7,14 +7,17 @@
     Title="HaS_MauiClient">
 
     <ShellContent
+        Title="Auth"
         ContentTemplate="{DataTemplate local:AuthPage}"
-        Route="AuthPage"
-        Shell.NavBarIsVisible="False"
-        />
+        Route="AuthPage" />
     <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
+    <ShellContent
+        Title="Map"
+        ContentTemplate="{DataTemplate local:MapPage}"
+        Route="MapPage" />
     
 
 </Shell>
