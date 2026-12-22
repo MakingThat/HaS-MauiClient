@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  FONT SETUP (Barlow Bold, free under the SIL Open Font License)
+  1. Put Barlow-Bold.ttf in Resources/Fonts.
+  2. In MauiProgram.cs, inside ConfigureFonts, add:
+       fonts.AddFont("Barlow-Bold.ttf", "BarlowBold");
+
+  Change x:Class to match your project's namespace.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HaS_MauiClient.AuthPage"
+             Title="Authentication"
+             BackgroundColor="#E9EAEC">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontFamily" Value="BarlowBold" />
+            <Setter Property="TextColor" Value="#222222" />
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="FontFamily" Value="BarlowBold" />
+            <Setter Property="TextColor" Value="#222222" />
+            <Setter Property="PlaceholderColor" Value="#999999" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="BarlowBold" />
+            <Setter Property="TextColor" Value="#222222" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="BorderColor" Value="#DDDDDD" />
+            <Setter Property="BorderWidth" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16,10" />
+        </Style>
+        <Style x:Key="InputBox" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="Stroke" Value="#DDDDDD" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+            <Setter Property="Padding" Value="8,0" />
+        </Style>
+        <Style x:Key="Panel" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="#F7F7F8" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+            <Setter Property="Padding" Value="16" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <!--
+          BACKGROUND IMAGE (not used yet)
+          1. Copy img/MapBGtest.png from the web project to Resources/Images
+             and rename it mapbgtest.png (MAUI needs lowercase names).
+          2. Check your .csproj includes: <MauiImage Include="Resources\Images\*" />
+          3. Uncomment the Image line below. Keep it here, above the ScrollView,
+             so it draws behind the card. Scale 1.3 matches the CSS zoom.
+
+          <Image x:Name="Background" Source="mapbgtest.png" Aspect="AspectFill" Scale="1.3" />
+
+          Optional drift, like the web page: after uncommenting, call this from
+          OnAppearing in AuthPage.xaml.cs, and call Background.CancelAnimations()
+          in OnDisappearing.
+
+          void Drift() => new Animation
+          {
+              { 0.0, 0.5, new Animation(v => Background.TranslationX = v, 0, 20) },
+              { 0.5, 1.0, new Animation(v => Background.TranslationX = v, 20, 0) }
+          }.Commit(this, "drift", length: 30000, repeat: () => true);
+        -->
+
+        <ScrollView>
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 15"
+                    Margin="16"
+                    Padding="24,32"
+                    MaximumWidthRequest="800"
+                    VerticalOptions="Center">
+                <VerticalStackLayout Spacing="24">
+
+                    <Label Text="Lobby" FontSize="32" HorizontalTextAlignment="Center" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label FontSize="13">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Username " TextColor="#777777" />
+                                    <Span Text="*" TextColor="#FF3B3B" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Border Style="{StaticResource InputBox}">
+                            <Entry x:Name="LobbyUsername" Placeholder="username" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <BoxView HeightRequest="1" Color="#E5E5E5" />
+
+                    <Border Style="{StaticResource Panel}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Game" FontSize="24" HorizontalTextAlignment="Center" />
+                            <Label Text="Start new game to select roles and continue"
+                                   FontSize="14" TextColor="#777777"
+                                   HorizontalTextAlignment="Center" />
+                            <Button x:Name="AuthStartNew" Text="Start new Game" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Panel}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Connect" FontSize="24" HorizontalTextAlignment="Center" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Border Style="{StaticResource InputBox}">
+                                    <Entry x:Name="LobbyCode" Placeholder="1234"
+                                           Keyboard="Numeric" MaxLength="4" />
+                                </Border>
+                                <Button x:Name="Rejoin" Grid.Column="1" Text="→ Join" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
+    </Grid>
+</ContentPage>
