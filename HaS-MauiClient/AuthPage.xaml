@@ -89,9 +89,7 @@
                                 </FormattedString>
                             </Label.FormattedText>
                         </Label>
-                        <Border Style="{StaticResource InputBox}">
-                            <Entry x:Name="LobbyUsername" Placeholder="username" />
-                        </Border>
+                        <Entry x:Name="LobbyUsername" Placeholder="username" />
                     </VerticalStackLayout>
 
                     <BoxView HeightRequest="1" Color="#E5E5E5" />
@@ -110,14 +108,16 @@
                         <VerticalStackLayout Spacing="12">
                             <Label Text="Connect" FontSize="24" HorizontalTextAlignment="Center" />
                             <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                                <Border Style="{StaticResource InputBox}">
-                                    <Entry x:Name="LobbyCode" Placeholder="1234"
-                                           Keyboard="Numeric" MaxLength="4" />
-                                </Border>
+                                <Entry x:Name="LobbyCode" Placeholder="1234"
+                                       Keyboard="Numeric" MaxLength="4" />
                                 <Button x:Name="Rejoin" Grid.Column="1" Text="→ Join" />
                             </Grid>
                         </VerticalStackLayout>
                     </Border>
+                    
+                    <Label x:Name="StatusLabel" Text="Not logged in" HorizontalOptions="Center" />
+                    <Button Text="Log in with Discord" Clicked="OnLoginClicked" />
+                    <Button Text="Log out" Clicked="OnLogoutClicked" />
 
                 </VerticalStackLayout>
             </Border>

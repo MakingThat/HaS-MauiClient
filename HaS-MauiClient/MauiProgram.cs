@@ -17,14 +17,6 @@ public static class MauiProgram {
         builder.Logging.AddDebug();
 #endif
         
-#if IOS || MACCATALYST
-        Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("FlatEntry", (handler, view) =>
-        {
-            handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
-            handler.PlatformView.FocusEffect = null;
-        });
-#endif
-
         return builder.Build();
     }
 }
