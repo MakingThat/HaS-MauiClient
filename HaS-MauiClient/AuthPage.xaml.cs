@@ -5,27 +5,40 @@ namespace HaS_MauiClient;
 
 public partial class AuthPage : ContentPage
 {
+    bool _checkedSession;
+    
     public AuthPage()
     {
         InitializeComponent();
-        Loaded += async (_, _) => await RunAsync(ShowUserAsync);
+        Loaded += async (_, _) => await RunAsync(async () =>
+        {
+            await ShowUserAsync();
+
+            if (_checkedSession) return;
+            _checkedSession = true;
+
+            if (await Auth.Service.GetUsernameAsync() is not null)
+            {
+                Debug.WriteLine("[Auth] Saved session found, skipping login");
+                await GoToLobbyAsync();
+            }
+        });
     }
 
     private async void OnStartClicked(object? sender, EventArgs e) =>
         await Shell.Current.GoToAsync(nameof(MapPage));
     
-    // Subscribe to this from your page to move on after login
-    public event EventHandler? LoggedIn;
+    Task GoToLobbyAsync() => Shell.Current.GoToAsync(nameof(LobbyPage));
 
     async void OnLoginClicked(object? sender, EventArgs e) => await RunAsync(async () =>
     {
-        if (!await Auth.Service.LoginAsync())
+        if (!await Auth.Service.LoginAsync("discord"))
         {
             StatusLabel.Text = "Login failed";
             return;
         }
         await ShowUserAsync();
-        LoggedIn?.Invoke(this, EventArgs.Empty);
+        await GoToLobbyAsync();
     });
 
     void OnLogoutClicked(object? sender, EventArgs e)

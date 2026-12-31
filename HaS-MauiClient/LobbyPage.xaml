@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HaS_MauiClient.LobbyPage"
+             Title="Lobby">
+    <Grid Padding="24" RowSpacing="12" RowDefinitions="Auto,Auto,*,Auto">
+        <Label x:Name="MeLabel" FontSize="22" />
+        <Label Grid.Row="1" Text="Players in lobby" />
+        <CollectionView x:Name="PlayerList" Grid.Row="2" />
+        <Button Grid.Row="3" Text="Log out" Clicked="OnLogoutClicked" />
+    </Grid>
+</ContentPage>

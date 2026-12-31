@@ -2,22 +2,35 @@ using System.Net.Http.Json;
 using System.Security.Cryptography;
 using System.Text;
 
+using System.Diagnostics;
+
 namespace HaS_MauiClient;
 
 public interface IAuthService
 {
     Task<string?> GetUsernameAsync(); // null = logged out
-    Task<bool> LoginAsync();
+    Task<bool> LoginAsync( string provider );
     void Logout();
 }
 
 // No server needed: pretends the login worked
 public class FakeAuthService : IAuthService
 {
-    string? _name;
-    public Task<string?> GetUsernameAsync() => Task.FromResult(_name);
-    public Task<bool> LoginAsync() { _name = "TestPlayer"; return Task.FromResult(true); }
-    public void Logout() => _name = null;
+    public Task<string?> GetUsernameAsync() =>
+        Task.FromResult(Preferences.Default.ContainsKey("fake_user") ? "TestPlayer" : null);
+
+    public Task<bool> LoginAsync(string provider)
+    {
+        Debug.WriteLine("[Auth] FAKE login as TestPlayer");
+        Preferences.Default.Set("fake_user", true);
+        return Task.FromResult(true);
+    }
+
+    public void Logout()
+    {
+        Debug.WriteLine("[Auth] FAKE logout");
+        Preferences.Default.Remove("fake_user");
+    }
 }
 
 public class ServerAuthService : IAuthService
@@ -30,7 +43,7 @@ public class ServerAuthService : IAuthService
 
     public Task<string?> GetUsernameAsync() => SecureStorage.Default.GetAsync("username");
 
-    public async Task<bool> LoginAsync()
+    public async Task<bool> LoginAsync(string provider)
     {
         var verifier = Base64Url(RandomNumberGenerator.GetBytes(32));
         var challenge = Base64Url(SHA256.HashData(Encoding.ASCII.GetBytes(verifier)));
